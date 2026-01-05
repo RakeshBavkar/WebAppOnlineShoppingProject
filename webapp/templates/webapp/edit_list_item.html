@@ -1,0 +1,24 @@
+{% extends "webapp/base.html" %}
+{% block title %}Order{% endblock %}
+
+
+{% block content %}
+<div class="content-area">
+
+    <h2 class="page-title">Edit Item</h2>
+
+    <form method="post" class="simple-form">
+        {% csrf_token %}
+
+        <input type="text" name="item_name" value="{{ order.item_name }}" class="simple-input" readonly>
+
+        <input type="number" name="quantity" value="{{ order.quantity }}" class="simple-input" required>
+
+        <input type="number" name="rate" value="{{ order.rate }}" class="simple-input" required>
+
+        <button class="btn submit-btn">Update</button>
+    </form>
+
+</div>
+{% endblock %}
+

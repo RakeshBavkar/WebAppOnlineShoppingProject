@@ -1,0 +1,49 @@
+{% extends "webapp/base.html" %}
+{% block title %}Order{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg bg-light">
+  <div class="container sidebar sidebar-inner slimscroll sidebar-menu" id="sidebar" id="sidebar-menu">
+    <ul>
+      <li class="menu-title">
+        <span>Dashboard</span>
+      </li>
+      <li>
+        <a href="{% url 'dashboard_page'%}"><i class="fas fa-holly-berry"></i> <span>Dashboard</span></a>
+      </li>
+      <li>
+        <a href="{% url 'order_page'%}"><i class="fas fa-holly-berry"></i> <span>Order</span></a>
+      </li>
+      <li>
+        <a href="{% url 'item_list_page'%}"><i class="fas fa-holly-berry"></i> <span>Item List</span></a>
+      </li>
+    </ul>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="content-area">
+
+    <h2 class="page-title">Place an Order</h2>
+
+    <form method="post" class="simple-form">
+        {% csrf_token %}
+
+        <label>Select item:</label>
+        <select class="form-select mb-2 simple-input" name="item_name" required>
+            <option selected disabled>Click to select item</option>
+            <option value="Item 1">Item 1</option>
+            <option value="Item 2">Item 2</option>
+            <option value="Item 3">Item 3</option>
+        </select>
+
+        <input type="number" name="quantity" placeholder="Quantity" class="simple-input" required>
+        <input type="number" name="rate" placeholder="Rate" class="simple-input" required>
+
+        <button class="btn submit-btn">Submit</button>
+    </form>
+
+</div>
+{% endblock %}
+

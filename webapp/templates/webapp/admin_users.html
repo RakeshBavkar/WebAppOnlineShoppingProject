@@ -1,0 +1,27 @@
+{% extends "webapp/admin_base.html" %}
+
+{% block content %}
+<h4>Users List</h4>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Action</th>
+    </tr>
+
+    {% for user in users %}
+    <tr>
+        <td>{{ user.first_name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.phone_no }}</td>
+        <td>
+            <a href="{% url 'admin_user_orders' user.id %}" class="btn btn-primary btn-sm">
+                View Orders
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

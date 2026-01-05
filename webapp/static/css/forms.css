@@ -1,0 +1,63 @@
+/* ================================
+   FORM BOX (Card Style)
+   ================================ */
+.form-box {
+    max-width: 450px;
+    margin: 40px auto;      /* centers the form */
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e6e6e6;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+/* ================================
+   FORM HEADINGS
+   ================================ */
+.form-box h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+    color: #333;
+    letter-spacing: 0.5px;
+}
+
+/* ================================
+   INPUT STYLING
+   ================================ */
+.form-box .form-control,
+.form-box select {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #cfcfcf;
+    transition: 0.2s ease;
+    background: #fafafa;
+}
+
+.form-box .form-control:focus,
+.form-box select:focus {
+    border-color: #007bff;
+    background: #fff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+
+/* ================================
+   BUTTON FULL WIDTH
+   ================================ */
+.form-box .btn {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+}
+
+/* ================================
+   SMALL LABELS
+   ================================ */
+.form-box label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+    color: #444;
+}

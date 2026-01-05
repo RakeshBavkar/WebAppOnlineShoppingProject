@@ -1,0 +1,76 @@
+{% extends "webapp/base.html" %}
+{% block title %}Item List{% endblock %}
+
+{% block navbar %}
+<nav class="navbar navbar-expand-lg bg-light">
+  <div class="container sidebar sidebar-inner slimscroll sidebar-menu" id="sidebar" id="sidebar-menu">
+    <ul>
+      <li class="menu-title">
+        <span>Dashboard</span>
+      </li>
+      <li>
+        <a href="{% url 'dashboard_page'%}"><i class="fas fa-holly-berry"></i> <span>Dashboard</span></a>
+      </li>
+      <li>
+        <a href="{% url 'order_page'%}"><i class="fas fa-holly-berry"></i> <span>Order</span></a>
+      </li>
+      <li>
+        <a href="{% url 'item_list_page'%}"><i class="fas fa-holly-berry"></i> <span>Item List</span></a>
+      </li>
+      <li>
+        <a class="btn btn-danger" href="{% url 'logout_page' %}"><i class="fas fa-holly-berry"></i> <span>Logout</span></a>
+      </li>
+    </ul>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="content-area">
+    
+    <h2 class="page-title">Item List</h2>
+
+    <div class="table-wrapper">
+        <table class="clean-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Quantity</th>
+                    <th>Rate</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th class="text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order.item_name }}</td>
+                    <td>{{ order.quantity }}</td>
+                    <td>{{ order.rate }}</td>
+                    <td>{{ order.total }}</td>
+                    <td>
+                        {% if order.status == "pending" %}
+                          <span class="badge bg-warning text-dark">Pending approval</span>
+                        {% elif order.status == "approved" %}
+                          <span class="badge bg-success">Approved</span>
+                        {% elif order.status == "rejected" %}
+                          <span class="badge bg-danger">Rejected(Item out of stock)</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-right">
+                        <a href="{% url 'edit_list_item_page' order.id %}" class="btn edit-btn">Edit</a>
+                        <a href="{% url 'delete_item_page' order.id %}" class="btn btn-sm bg-danger">Delete</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">No orders yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}
